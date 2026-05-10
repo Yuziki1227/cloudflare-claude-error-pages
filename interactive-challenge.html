@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Verify you are human — Interactive Challenge</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #faf8f4;
+        --ink: #282420;
+        --ink-soft: #4a443c;
+        --muted: #8b8578;
+        --hairline: #e7e2d8;
+        --surface: #f3efe7;
+        --accent: #b85c1e;
+        --accent-glow: rgba(184,92,30,.12);
+        --stripe: rgba(40,36,32,.03);
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      html, body { min-height: 100%; }
+
+      body {
+        color: var(--ink);
+        background: var(--bg);
+        font-family: Georgia, "Times New Roman", ui-serif, serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        background-image:
+          repeating-linear-gradient(0deg, transparent, transparent 6px, var(--stripe) 6px, var(--stripe) 7px);
+      }
+
+      main {
+        min-height: 100vh;
+        display: grid;
+        grid-template-rows: auto 1fr;
+        padding: clamp(32px, 5vw, 72px);
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--ink-soft);
+        font-family: Georgia, ui-serif, serif;
+        font-size: 16px;
+        font-weight: 400;
+        letter-spacing: -.01em;
+      }
+
+      header::before {
+        content: "";
+        display: block;
+        width: 8px;
+        height: 8px;
+        background: var(--accent);
+        border-radius: 1px;
+        flex-shrink: 0;
+      }
+
+      .system {
+        justify-self: center;
+        align-self: center;
+        width: min(1080px, 100%);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(260px, 380px);
+        gap: clamp(56px, 9vw, 120px);
+        align-items: end;
+        padding: 6vh 0;
+      }
+
+      .status {
+        color: var(--accent);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: .15em;
+        text-transform: uppercase;
+        margin-bottom: 4px;
+      }
+
+      h1 {
+        max-width: 620px;
+        font-size: clamp(38px, 5.8vw, 76px);
+        line-height: 1.04;
+        font-weight: 400;
+        letter-spacing: -.02em;
+        color: var(--ink);
+      }
+
+      .copy {
+        margin: 36px 0 0;
+        max-width: 580px;
+        color: var(--muted);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+        font-size: clamp(15px, 1.7vw, 18px);
+        line-height: 1.75;
+        font-weight: 400;
+      }
+
+      .copy strong {
+        color: var(--ink-soft);
+        font-weight: 600;
+      }
+
+      .copy a {
+        color: var(--accent);
+        text-decoration: none;
+        border-bottom: 1px solid var(--hairline);
+        transition: border-color .2s;
+      }
+
+      .copy a:hover {
+        border-color: var(--accent);
+      }
+
+      .challenge {
+        margin-top: 40px;
+        max-width: 520px;
+      }
+
+      .readout {
+        display: grid;
+        gap: 22px;
+        align-content: end;
+        padding: 30px 34px;
+        background: var(--surface);
+        border: 1px solid var(--hairline);
+        border-radius: 3px;
+      }
+
+      .readout-title {
+        color: var(--muted);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+      }
+
+      .rule {
+        width: 100%;
+        height: 1px;
+        background: var(--hairline);
+      }
+
+      .meta {
+        display: grid;
+        gap: 18px;
+        color: var(--muted);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+        font-size: 11px;
+        line-height: 1.5;
+        letter-spacing: .05em;
+        text-transform: uppercase;
+      }
+
+      .meta div {
+        display: grid;
+        grid-template-columns: 68px minmax(0, 1fr);
+        gap: 22px;
+        align-items: baseline;
+      }
+
+      .meta strong {
+        min-width: 0;
+        color: var(--ink);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0;
+        text-transform: none;
+        overflow-wrap: anywhere;
+        font-family: "SF Mono", "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+      }
+
+      @media (max-width: 760px) {
+        main {
+          min-height: 100svh;
+          padding: 24px;
+        }
+
+        .system {
+          grid-template-columns: 1fr;
+          gap: 48px;
+          padding: 5vh 0;
+          align-items: start;
+        }
+
+        h1 { font-size: clamp(34px, 10vw, 56px); }
+
+        .readout { padding: 22px 24px; }
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1b1916;
+          --ink: #f0ebe0;
+          --ink-soft: #d5cec0;
+          --muted: #9c9484;
+          --hairline: #312e28;
+          --surface: #23211d;
+          --accent: #d4874a;
+          --accent-glow: rgba(212,135,74,.15);
+          --stripe: rgba(240,235,224,.02);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header></header>
+
+      <section class="system" aria-label="Status">
+        <div>
+          <div class="status">403 &mdash; Interactive Challenge</div>
+          <h1>Please verify you are human.</h1>
+          <p class="copy">An interactive challenge has been presented to confirm this request is legitimate before proceeding.<br><strong>Complete the verification below. Access will be granted automatically once confirmed.</strong></p>
+          <section class="challenge" aria-label="Verification">
+            ::CAPTCHA_BOX::
+          </section>
+        </div>
+
+        <aside class="readout" aria-label="Request details">
+          <div class="readout-title">Challenge diagnostic</div>
+          <div class="rule"></div>
+          <section class="meta">
+            <div><span>Ray ID</span><strong>::RAY_ID::</strong></div>
+            <div><span>Client</span><strong>::CLIENT_IP::</strong></div>
+            <div><span>Region</span><strong>::GEO::</strong></div>
+          </section>
+        </aside>
+      </section>
+
+
+    </main>
+  </body>
+</html>
